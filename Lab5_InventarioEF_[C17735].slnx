@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Lab5.BL/Lab5.BL.csproj" />
+  <Project Path="Lab5.Data/Lab5.Data.csproj" />
+  <Project Path="Lab5.WebUI/Lab5.WebUI.csproj" />
+</Solution>
