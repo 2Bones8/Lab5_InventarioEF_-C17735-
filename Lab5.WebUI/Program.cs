@@ -1,4 +1,15 @@
+using Lab5.BL;
+using Lab5.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Se configura la base de datos
+builder.Services.AddDbContext<AppDataContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+//Registro de la interfaz y la clase
+builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -22,7 +33,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Productos}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 

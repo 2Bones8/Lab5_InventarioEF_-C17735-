@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Lab5.Data
 {
-    internal class Producto
+    public class Producto
     {
 
         [Key]
